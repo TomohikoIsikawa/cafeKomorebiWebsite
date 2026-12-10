@@ -3,21 +3,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Cafe KOMOREBI（カフェ こもれび）｜日常に、ちょっとした余白を。</title>
+  <title>Cafe KOMOREBI（カフェ こもれび）</title>
   <style>
-    /* ==========================================================================
-       1. 基本設定・CSS変数（色や余白をまとめて管理）
-       ========================================================================== */
+    /* ========================================
+       基本設定・CSS変数
+    ======================================== */
     :root {
-      --bg-base: #faf8f5;        /* メイン背景色（オフホワイト） */
-      --bg-sub: #f2ece4;         /* サブ背景色（淡いベージュ） */
-      --bg-card: #ffffff;        /* カード背景色 */
-      --text-main: #332922;      /* メイン文字色（ダークブラウン） */
-      --text-muted: #6b5e54;     /* 補足文字色 */
-      --accent-color: #7c583a;   /* アクセントカラー（ウッドブラウン） */
-      --border-color: #e2d9ce;   /* 枠線色 */
-      --placeholder-bg: #e6dfd5; /* 画像プレースホルダーの背景色 */
-      --max-width: 1040px;       /* コンテンツの最大横幅 */
+      --bg-color: #faf8f5;        /* 背景色（生成り） */
+      --card-bg: #ffffff;         /* カード背景色 */
+      --text-color: #332c26;      /* メイン文字色（濃いブラウン） */
+      --sub-text: #6e6359;        /* サブ文字色 */
+      --accent-color: #4a634d;    /* アクセント（フォレストグリーン） */
+      --wood-color: #8c6a4a;      /* ウッドブラウン */
+      --border-color: #e2dbd1;    /* 枠線色 */
     }
 
     * {
@@ -31,11 +29,11 @@
     }
 
     body {
-      font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
-      background-color: var(--bg-base);
-      color: var(--text-main);
+      font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-color);
       line-height: 1.8;
-      letter-spacing: 0.04em;
+      font-size: 16px;
     }
 
     a {
@@ -43,47 +41,57 @@
       text-decoration: none;
     }
 
+    ul {
+      list-style: none;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
     /* 共通コンテナ */
     .container {
-      width: 90%;
-      max-width: var(--max-width);
+      max-width: 1000px;
       margin: 0 auto;
+      padding: 0 20px;
     }
 
-    /* セクション共通余白・見出し */
+    /* セクション共通 */
     .section {
-      padding: 72px 0;
+      padding: 80px 0;
+      border-bottom: 1px solid var(--border-color);
     }
 
-    .section--bg {
-      background-color: var(--bg-sub);
+    .section:last-of-type {
+      border-bottom: none;
     }
 
     .section-title {
+      font-size: 1.75rem;
       text-align: center;
-      font-size: 1.6rem;
-      font-weight: 600;
-      margin-bottom: 40px;
-      color: var(--text-main);
+      margin-bottom: 12px;
+      color: var(--wood-color);
+      letter-spacing: 0.08em;
     }
 
-    .section-title span {
-      display: block;
-      font-size: 0.85rem;
-      font-weight: normal;
-      color: var(--accent-color);
-      margin-bottom: 4px;
-      letter-spacing: 0.12em;
+    .section-subtitle {
+      text-align: center;
+      font-size: 0.9rem;
+      color: var(--sub-text);
+      margin-bottom: 48px;
     }
 
-    /* ==========================================================================
-       2. 画像プレースホルダー（あとから <img> に差し替えるための仮枠）
-       ========================================================================== */
+    /* ========================================
+       画像プレースホルダー（画像差し替え用）
+       ※あとで <img> タグに置き換えて使用
+    ======================================== */
     .img-placeholder {
-      background-color: var(--placeholder-bg);
-      border: 2px dashed #bfb3a3;
+      background-color: #ebe5dc;
+      border: 2px dashed #c4b9aa;
       border-radius: 8px;
-      color: var(--text-muted);
+      color: #7d7164;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -93,17 +101,30 @@
       font-size: 0.85rem;
     }
 
-    .img-placeholder strong {
-      display: block;
-      color: var(--text-main);
-      margin-bottom: 4px;
+    .img-hero {
+      width: 100%;
+      height: 400px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-top: 32px;
     }
 
-    /* ==========================================================================
-       3. ヘッダー・ナビゲーション
-       ========================================================================== */
-    .site-header {
-      background-color: rgba(250, 248, 245, 0.95);
+    .img-concept {
+      width: 100%;
+      height: 300px;
+    }
+
+    .img-card {
+      width: 100%;
+      height: 180px;
+      margin-bottom: 16px;
+    }
+
+    /* ========================================
+       ヘッダー
+    ======================================== */
+    .header {
+      background-color: var(--card-bg);
       border-bottom: 1px solid var(--border-color);
       position: sticky;
       top: 0;
@@ -117,480 +138,330 @@
       height: 70px;
     }
 
-    .site-logo {
+    .logo {
       font-size: 1.25rem;
       font-weight: bold;
-      color: var(--accent-color);
+      color: var(--wood-color);
+      letter-spacing: 0.05em;
     }
 
-    .site-logo small {
-      display: block;
-      font-size: 0.7rem;
-      font-weight: normal;
-      color: var(--text-muted);
-    }
-
-    .global-nav ul {
+    .nav-list {
       display: flex;
-      list-style: none;
-      gap: 28px;
-    }
-
-    .global-nav a {
+      gap: 24px;
       font-size: 0.95rem;
-      padding: 6px 4px;
-      transition: color 0.2s;
     }
 
-    .global-nav a:hover {
+    .nav-list a:hover {
       color: var(--accent-color);
       text-decoration: underline;
     }
 
-    /* スマホ用メニューボタン（PCでは非表示） */
-    .menu-toggle {
-      display: none;
-      background: none;
-      border: 1px solid var(--border-color);
-      border-radius: 4px;
-      padding: 6px 12px;
-      font-size: 0.85rem;
-      color: var(--text-main);
-      cursor: pointer;
-    }
-
-    /* ==========================================================================
-       4. ヒーローエリア
-       ========================================================================== */
+    /* ========================================
+       メインビジュアル（ヒーロー）
+    ======================================== */
     .hero {
-      padding: 48px 0 64px;
+      padding: 64px 0 80px;
       text-align: center;
+      border-bottom: 1px solid var(--border-color);
     }
 
-    .hero-image {
-      width: 100%;
-      height: 360px;
-      margin-bottom: 36px;
-    }
-
-    .hero-copy {
-      font-size: 1.9rem;
-      font-weight: 600;
+    .hero-catch {
+      font-size: 2rem;
+      font-weight: bold;
+      color: var(--text-color);
       margin-bottom: 16px;
-      color: var(--text-main);
+      letter-spacing: 0.1em;
     }
 
-    .hero-subcopy {
+    .hero-sub {
       font-size: 1rem;
-      color: var(--text-muted);
+      color: var(--sub-text);
+      max-width: 600px;
+      margin: 0 auto;
     }
 
-    /* ==========================================================================
-       5. 店舗紹介（Concept）
-       ========================================================================== */
+    /* ========================================
+       店舗紹介（About）
+    ======================================== */
     .about-grid {
-      display: flex;
-      align-items: center;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
       gap: 40px;
-    }
-
-    .about-image {
-      flex: 1;
-      height: 320px;
-    }
-
-    .about-text {
-      flex: 1.2;
+      align-items: center;
     }
 
     .about-text p {
-      margin-bottom: 18px;
+      margin-bottom: 20px;
     }
 
     .about-text p:last-child {
       margin-bottom: 0;
     }
 
-    /* ==========================================================================
-       6. 店舗の特徴・こだわり（Features：6項目グリッド）
-       ========================================================================== */
+    /* ========================================
+       店舗の特徴・こだわり（Features）
+    ======================================== */
     .features-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 28px;
+      gap: 24px;
     }
 
     .feature-card {
-      background-color: var(--bg-card);
+      background-color: var(--card-bg);
       border: 1px solid var(--border-color);
-      border-radius: 10px;
+      border-radius: 8px;
       padding: 20px;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .feature-image {
-      width: 100%;
-      height: 160px;
-      margin-bottom: 16px;
     }
 
     .feature-title {
       font-size: 1.1rem;
-      font-weight: 600;
       color: var(--accent-color);
-      margin-bottom: 10px;
-    }
-
-    .feature-desc {
-      font-size: 0.9rem;
-      color: var(--text-muted);
-      line-height: 1.75;
-    }
-
-    /* ==========================================================================
-       7. 店舗概要（Shop Info）
-       ========================================================================== */
-    .info-box {
-      max-width: 720px;
-      margin: 0 auto;
-      background-color: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: 10px;
-      padding: 32px;
-    }
-
-    .info-list {
-      width: 100%;
-    }
-
-    .info-row {
-      display: flex;
-      padding: 16px 0;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
       border-bottom: 1px solid var(--border-color);
     }
 
-    .info-row:last-child {
+    .feature-text {
+      font-size: 0.95rem;
+      color: var(--text-color);
+    }
+
+    /* ========================================
+       店舗概要（Shop Info）
+    ======================================== */
+    .info-table {
+      width: 100%;
+      max-width: 700px;
+      margin: 0 auto;
+      border-collapse: collapse;
+      background-color: var(--card-bg);
+      border: 1px solid var(--border-color);
+    }
+
+    .info-table th,
+    .info-table td {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border-color);
+      text-align: left;
+    }
+
+    .info-table th {
+      width: 30%;
+      background-color: #f3efe9;
+      color: var(--wood-color);
+      font-weight: bold;
+    }
+
+    .info-table tr:last-child th,
+    .info-table tr:last-child td {
       border-bottom: none;
     }
 
-    .info-row dt {
-      width: 140px;
-      font-weight: 600;
-      color: var(--accent-color);
-      flex-shrink: 0;
-    }
-
-    .info-row dd {
-      flex: 1;
-    }
-
-    /* ==========================================================================
-       8. フッター
-       ========================================================================== */
-    .site-footer {
-      background-color: var(--text-main);
-      color: #f2ece4;
+    /* ========================================
+       フッター
+    ======================================== */
+    .footer {
+      background-color: var(--wood-color);
+      color: #ffffff;
       text-align: center;
-      padding: 36px 0;
+      padding: 32px 20px;
       font-size: 0.85rem;
     }
 
-    .footer-name {
-      font-size: 1.1rem;
-      font-weight: bold;
-      margin-bottom: 8px;
-    }
-
-    /* ==========================================================================
-       9. レスポンシブ対応（タブレット・スマートフォン）
-       ========================================================================== */
-    @media (max-width: 900px) {
-      .features-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-
-    @media (max-width: 640px) {
-      .section {
-        padding: 52px 0;
-      }
-
-      .menu-toggle {
-        display: block;
-      }
-
-      .global-nav {
-        display: none;
-        position: absolute;
-        top: 70px;
-        left: 0;
-        width: 100%;
-        background-color: var(--bg-base);
-        border-bottom: 1px solid var(--border-color);
-        padding: 16px 0;
-      }
-
-      .global-nav.is-open {
-        display: block;
-      }
-
-      .global-nav ul {
+    /* ========================================
+       レスポンシブ対応（タブレット・スマホ）
+    ======================================== */
+    @media (max-width: 768px) {
+      .header-inner {
         flex-direction: column;
-        align-items: center;
-        gap: 14px;
+        height: auto;
+        padding: 16px 0;
+        gap: 12px;
       }
 
-      .hero-image {
-        height: 220px;
+      .hero-catch {
+        font-size: 1.5rem;
       }
 
-      .hero-copy {
-        font-size: 1.45rem;
+      .img-hero {
+        height: 240px;
       }
 
       .about-grid {
-        flex-direction: column;
-        gap: 24px;
-      }
-
-      .about-image {
-        width: 100%;
-        height: 220px;
-        flex: none;
+        grid-template-columns: 1fr;
       }
 
       .features-grid {
         grid-template-columns: 1fr;
       }
 
-      .info-row {
-        flex-direction: column;
-        gap: 4px;
+      .info-table th,
+      .info-table td {
+        display: block;
+        width: 100%;
       }
 
-      .info-row dt {
-        width: 100%;
+      .info-table th {
+        padding-bottom: 6px;
+        border-bottom: none;
+      }
+
+      .info-table td {
+        padding-top: 6px;
       }
     }
   </style>
 </head>
 <body>
 
-  <!-- ==================== ヘッダー ==================== -->
-  <header class="site-header">
+  <!-- ヘッダー -->
+  <header class="header">
     <div class="container header-inner">
-      <a href="#top" class="site-logo">
-        Cafe KOMOREBI
-        <small>カフェ こもれび</small>
-      </a>
-
-      <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false">
-        メニュー
-      </button>
-
-      <nav class="global-nav" id="globalNav">
-        <ul>
+      <a href="#" class="logo">Cafe KOMOREBI</a>
+      <nav aria-label="メインナビゲーション">
+        <ul class="nav-list">
           <li><a href="#about">店舗紹介</a></li>
-          <li><a href="#features">こだわり</a></li>
+          <li><a href="#features">特徴・こだわり</a></li>
           <li><a href="#info">店舗概要</a></li>
         </ul>
       </nav>
     </div>
   </header>
 
-  <!-- ==================== メインコンテンツ ==================== -->
-  <main id="top">
+  <!-- メインコンテンツ -->
+  <main>
 
-    <!-- 1. ヒーローエリア -->
+    <!-- ヒーローセクション -->
     <section class="hero">
       <div class="container">
-        <!-- ▼ 画像差し替えポイント：下のdivを <img src="images/hero.jpg" alt="..."> に置き換え -->
-        <div class="img-placeholder hero-image">
-          <strong>メイン画像配置エリア</strong>
-          <span>（例: images/hero.jpg ｜ 推奨サイズ: 1200×600px）</span>
-        </div>
+        <h1 class="hero-catch">日常に、ちょっとした余白を。</h1>
+        <p class="hero-sub">木のぬくもりと、香り豊かなコーヒー。あなたの毎日に、心ほどけるひとときを。</p>
 
-        <h1 class="hero-copy">日常に、ちょっとした余白を。</h1>
-        <p class="hero-subcopy">木のぬくもりと、香り豊かなコーヒー。あなたの毎日に、心ほどけるひとときを。</p>
+        <!-- メイン画像（images/omise01.jpg を反映済み） -->
+        <img src="images/omise01.jpg" alt="Cafe KOMOREBIの店内に差し込む光とコーヒー" class="img-hero">
       </div>
     </section>
 
-    <!-- 2. 店舗紹介（Concept） -->
-    <section id="about" class="section section--bg">
+    <!-- 店舗紹介 -->
+    <section id="about" class="section">
       <div class="container">
-        <h2 class="section-title">
-          <span>CONCEPT</span>
-          店舗紹介
-        </h2>
+        <h2 class="section-title">店舗紹介</h2>
+        <p class="section-subtitle">ABOUT US</p>
 
         <div class="about-grid">
-          <!-- ▼ 画像差し替えポイント：下のdivを <img src="images/about.jpg" alt="..."> に置き換え -->
-          <div class="img-placeholder about-image">
-            <strong>店内イメージ画像</strong>
-            <span>（例: images/about.jpg ｜ 推奨: 800×600px）</span>
+          <div class="about-text">
+            <p>Cafe KOMOREBIは、日々の忙しさから少し離れ、自分らしい時間を過ごしていただくための小さなカフェです。</p>
+            <p>木のぬくもりを感じる店内には、窓からやわらかな光が差し込み、淹れたてのコーヒーの香りが広がります。厳選したコーヒー豆を使った一杯と、手作りのスイーツ、季節の食材を使った軽食をご用意しています。</p>
+            <p>読書を楽しむひとりの時間、友人とのおしゃべり、仕事の合間の休憩など、さまざまなシーンでお気軽にご利用ください。お客様一人ひとりにとって、何度でも帰ってきたくなるような場所でありたいと考えています。</p>
           </div>
 
-          <div class="about-text">
-            <p>
-              Cafe KOMOREBIは、日々の忙しさから少し離れ、自分らしい時間を過ごしていただくための小さなカフェです。
-            </p>
-            <p>
-              木のぬくもりを感じる店内には、窓からやわらかな光が差し込み、淹れたてのコーヒーの香りが広がります。厳選したコーヒー豆を使った一杯と、手作りのスイーツ、季節の食材を使った軽食をご用意しています。
-            </p>
-            <p>
-              読書を楽しむひとりの時間、友人とのおしゃべり、仕事の合間の休憩など、さまざまなシーンでお気軽にご利用ください。お客様一人ひとりにとって、何度でも帰ってきたくなるような場所でありたいと考えています。
-            </p>
+          <!-- 店舗紹介画像プレースホルダー -->
+          <div class="img-placeholder img-concept">
+            <span>店舗紹介画像エリア</span>
+            <span>（推奨サイズ：800 × 600px / images/concept.jpg）</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 3. 店舗の特徴・こだわり（Features） -->
+    <!-- 店舗の特徴・こだわり -->
     <section id="features" class="section">
       <div class="container">
-        <h2 class="section-title">
-          <span>FEATURES</span>
-          店舗の特徴・こだわり
-        </h2>
+        <h2 class="section-title">店舗の特徴・こだわり</h2>
+        <p class="section-subtitle">OUR COMMITMENT</p>
 
         <div class="features-grid">
-          <!-- 項目1 -->
+          <!-- 1. コーヒー -->
           <article class="feature-card">
-            <!-- ▼ 画像差し替えポイント -->
-            <div class="img-placeholder feature-image">
-              <strong>画像エリア 01</strong>
-              <span>（例: images/coffee.jpg ｜ 600×400px）</span>
+            <div class="img-placeholder img-card">
+              <span>画像1（images/coffee.jpg）</span>
             </div>
             <h3 class="feature-title">香りを楽しむ、こだわりのコーヒー</h3>
-            <p class="feature-desc">
-              世界各地から選び抜いたコーヒー豆を使用しています。豆の個性を引き出す焙煎と丁寧なハンドドリップによって、香りと味わいのバランスが取れた一杯をお届けします。当店オリジナルの「こもれびブレンド」は、ほどよい苦味とやさしい甘みが特徴です。
-            </p>
+            <p class="feature-text">世界各地から選び抜いたコーヒー豆を使用しています。豆の個性を引き出す焙煎と丁寧なハンドドリップによって、香りと味わいのバランスが取れた一杯をお届けします。当店オリジナルの「こもれびブレンド」は、ほどよい苦味とやさしい甘みが特徴です。</p>
           </article>
 
-          <!-- 項目2 -->
+          <!-- 2. 空間 -->
           <article class="feature-card">
-            <!-- ▼ 画像差し替えポイント -->
-            <div class="img-placeholder feature-image">
-              <strong>画像エリア 02</strong>
-              <span>（例: images/space.jpg ｜ 600×400px）</span>
+            <div class="img-placeholder img-card">
+              <span>画像2（images/space.jpg）</span>
             </div>
             <h3 class="feature-title">木のぬくもりを感じる空間</h3>
-            <p class="feature-desc">
-              木目を基調としたインテリアと落ち着いた照明が特徴の店内。ゆったりとしたテーブル席と、ひとりでも気軽に利用できるカウンター席をご用意しています。
-            </p>
+            <p class="feature-text">木目を基調としたインテリアと落ち着いた照明が特徴の店内。ゆったりとしたテーブル席と、ひとりでも気軽に利用できるカウンター席をご用意しています。</p>
           </article>
 
-          <!-- 項目3 -->
+          <!-- 3. スイーツ -->
           <article class="feature-card">
-            <!-- ▼ 画像差し替えポイント -->
-            <div class="img-placeholder feature-image">
-              <strong>画像エリア 03</strong>
-              <span>（例: images/sweets.jpg ｜ 600×400px）</span>
+            <div class="img-placeholder img-card">
+              <span>画像3（images/sweets.jpg）</span>
             </div>
             <h3 class="feature-title">毎日食べたくなる手作りスイーツ</h3>
-            <p class="feature-desc">
-              チーズケーキやガトーショコラ、マフィンなど、コーヒーとの相性を考えたスイーツをご用意しています。季節ごとに変わる限定メニューも楽しみのひとつです。
-            </p>
+            <p class="feature-text">チーズケーキやガトーショコラ、マフィンなど、コーヒーとの相性を考えたスイーツをご用意しています。季節ごとに変わる限定メニューも楽しみのひとつです。</p>
           </article>
 
-          <!-- 項目4 -->
+          <!-- 4. ランチ -->
           <article class="feature-card">
-            <!-- ▼ 画像差し替えポイント -->
-            <div class="img-placeholder feature-image">
-              <strong>画像エリア 04</strong>
-              <span>（例: images/lunch.jpg ｜ 600×400px）</span>
+            <div class="img-placeholder img-card">
+              <span>画像4（images/lunch.jpg）</span>
             </div>
             <h3 class="feature-title">季節を感じるランチ</h3>
-            <p class="feature-desc">
-              旬の野菜を取り入れたサンドイッチやパスタなど、体にも心にもうれしいランチメニューをご提供しています。ランチタイムにはお得なドリンクセットもご利用いただけます。
-            </p>
+            <p class="feature-text">旬の野菜を取り入れたサンドイッチやパスタなど、体にも心にもうれしいランチメニューをご提供しています。ランチタイムにはお得なドリンクセットもご利用いただけます。</p>
           </article>
 
-          <!-- 項目5 -->
+          <!-- 5. 過ごし方 -->
           <article class="feature-card">
-            <!-- ▼ 画像差し替えポイント -->
-            <div class="img-placeholder feature-image">
-              <strong>画像エリア 05</strong>
-              <span>（例: images/books.jpg ｜ 600×400px）</span>
+            <div class="img-placeholder img-card">
+              <span>画像5（images/time.jpg）</span>
             </div>
             <h3 class="feature-title">自分らしい時間を過ごせる場所</h3>
-            <p class="feature-desc">
-              無料Wi-Fiと一部のカウンター席に電源をご用意しています。読書や勉強、ちょっとしたデスクワークにもご利用ください。店内の本棚には旅行記や写真集などが並び、自由に閲覧できます。
-            </p>
+            <p class="feature-text">無料Wi-Fiと一部のカウンター席に電源をご用意しています。読書や勉強、ちょっとしたデスクワークにもご利用ください。店内の本棚には旅行記や写真集などが並び、自由に閲覧できます。</p>
           </article>
 
-          <!-- 項目6 -->
+          <!-- 6. 環境への取り組み -->
           <article class="feature-card">
-            <!-- ▼ 画像差し替えポイント -->
-            <div class="img-placeholder feature-image">
-              <strong>画像エリア 06</strong>
-              <span>（例: images/eco.jpg ｜ 600×400px）</span>
+            <div class="img-placeholder img-card">
+              <span>画像6（images/eco.jpg）</span>
             </div>
             <h3 class="feature-title">環境への小さな取り組み</h3>
-            <p class="feature-desc">
-              マイタンブラーの利用を推奨し、食品ロスの削減や環境に配慮した包装資材の採用など、私たちにできることから取り組んでいます。
-            </p>
+            <p class="feature-text">マイタンブラーの利用を推奨し、食品ロスの削減や環境に配慮した包装資材の採用など、私たちにできることから取り組んでいます。</p>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- 4. 店舗概要（Shop Info） -->
-    <section id="info" class="section section--bg">
+    <!-- 店舗概要 -->
+    <section id="info" class="section">
       <div class="container">
-        <h2 class="section-title">
-          <span>SHOP INFO</span>
-          店舗概要
-        </h2>
+        <h2 class="section-title">店舗概要</h2>
+        <p class="section-subtitle">SHOP INFORMATION</p>
 
-        <div class="info-box">
-          <dl class="info-list">
-            <div class="info-row">
-              <dt>店舗名</dt>
-              <dd>Cafe KOMOREBI（カフェ こもれび）</dd>
-            </div>
-            <div class="info-row">
-              <dt>開業</dt>
-              <dd>2018年4月</dd>
-            </div>
-            <div class="info-row">
-              <dt>業態</dt>
-              <dd>コーヒー・手作りスイーツ・軽食を提供するカフェ</dd>
-            </div>
-          </dl>
-        </div>
+        <table class="info-table">
+          <tbody>
+            <tr>
+              <th>店舗名</th>
+              <td>Cafe KOMOREBI（カフェ こもれび）</td>
+            </tr>
+            <tr>
+              <th>開業</th>
+              <td>2018年4月</td>
+            </tr>
+            <tr>
+              <th>業態</th>
+              <td>コーヒー・手作りスイーツ・軽食を提供するカフェ</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
     </section>
 
   </main>
 
-  <!-- ==================== フッター ==================== -->
-  <footer class="site-footer">
+  <!-- フッター -->
+  <footer class="footer">
     <div class="container">
-      <p class="footer-name">Cafe KOMOREBI（カフェ こもれび）</p>
       <p>&copy; 2018 Cafe KOMOREBI. All Rights Reserved.</p>
     </div>
   </footer>
 
-  <!-- ==================== JavaScript（スマホ用メニュー開閉） ==================== -->
-  <script>
-    const menuToggle = document.getElementById('menuToggle');
-    const globalNav = document.getElementById('globalNav');
-
-    // メニューボタンをクリックしたときの開閉処理
-    menuToggle.addEventListener('click', () => {
-      const isOpen = globalNav.classList.toggle('is-open');
-      menuToggle.setAttribute('aria-expanded', isOpen);
-    });
-
-    // スマホでリンクをクリックしたらメニューを閉じる
-    globalNav.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', () => {
-        globalNav.classList.remove('is-open');
-        menuToggle.setAttribute('aria-expanded', 'false');
-      });
-    });
-  </script>
 </body>
 </html>
